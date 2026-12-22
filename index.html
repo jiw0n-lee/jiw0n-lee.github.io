@@ -44,16 +44,10 @@
 <ul><li>Combined SPECTER retrieval, two-tower ranking, and recency re-ranking over 53,970 arXiv papers</li>
 <li>Evaluated on 5,352 users. A small recency weight gave the best Recall@10 (0.0432, compared with 0.0379 without recency)</li></ul>
 <p class="go"><a href="https://github.com/jiw0n-lee/arXiv-Graph-RecSys">GitHub</a></p></div>
-<a class="fig" href="projects/paperlens.html"><svg viewBox="0 0 240 206" role="img" aria-label="PaperLens settings and results. The user enters a topic, AI hallucination, and moves two sliders: how much to favor recent papers, and the balance between past likes and the topic. Below are ranked papers: A Primer on Large Language Models and their Limitations, then PQMass."><rect width="240" height="206" fill="#f3f6fd"/>
-<g fill="#fff" stroke="#d5dcef"><rect x="10" y="10" width="220" height="90" rx="7"/><rect x="10" y="108" width="220" height="88" rx="7"/></g>
-<text x="20" y="32">Topic</text><rect x="62" y="17" width="108" height="22" rx="11" fill="#eef1f3"/><text x="116" y="32" text-anchor="middle">AI hallucination</text>
-<text x="20" y="60">Recency</text><path d="M82 56H216" stroke="#dfe4ee" stroke-width="4" stroke-linecap="round"/><path d="M82 56H122" stroke="#2f4fc4" stroke-width="4" stroke-linecap="round"/><circle cx="122" cy="56" r="6" fill="#fff" stroke="#2f4fc4" stroke-width="2.5"/>
-<text x="20" y="85">Likes</text><path d="M64 81H176" stroke="#dfe4ee" stroke-width="4" stroke-linecap="round"/><path d="M64 81H137" stroke="#2f4fc4" stroke-width="4" stroke-linecap="round"/><circle cx="137" cy="81" r="6" fill="#fff" stroke="#2f4fc4" stroke-width="2.5"/><text x="188" y="85">Topic</text>
-<g fill="#2f4fc4"><rect x="20" y="119" width="22" height="18" rx="4"/><rect x="20" y="160" width="22" height="18" rx="4"/></g>
-<g text-anchor="middle"><text x="31" y="132" style="fill:#fff">1</text><text x="31" y="173" style="fill:#fff">2</text></g>
-<text x="50" y="127">A Primer on Large Language</text><text x="50" y="141">Models and their Limitations</text>
-<path d="M20 151H220" stroke="#e3e8f4"/>
-<text x="50" y="168">PQMass: Assessment of the</text><text x="50" y="182">Quality of Generative Models</text></svg><small>See results</small></a></div>
+<div class="fig"><div class="lens">
+<div><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
+<div aria-live="polite"><p>Recall@10 <b id="rw-r">0.0432</b></p><i><u id="rw-rb" style="width:86.4%"></u></i><p>Papers from last year <b id="rw-y">42.5%</b></p><i><u id="rw-yb" style="width:42.5%"></u></i><p>Average paper date <b id="rw-d">Apr 2025</b></p></div>
+</div><a href="projects/paperlens.html"><small>See results</small></a></div></div>
 
 <div class="proj"><div><p class="tags"><span>Human-AI Interaction</span><span>LLM</span></p>
 <h3>Hello, World!: Korean Slang Translation in Both Directions</h3>
@@ -109,4 +103,15 @@
 <footer>Last updated: December 2026</footer>
 </main>
 <nav class="side" aria-label="Sections"><a href="#about">About</a><a href="#interests">Interests</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#honors">Honors</a><a href="#skills">Skills</a></nav>
-</div></body></html>
+</div><script>
+(function(){
+  // Measured offline results for each recency weight (5,352 users)
+  var rows=[["0","0.0379","9.2%","Nov 2023"],["0.01","0.0432","42.5%","Apr 2025"],["0.05","0.0233","97.5%","Dec 2025"],["0.10","0.0145","99.95%","Jan 2026"]];
+  var $=function(id){return document.getElementById(id)}, s=$("rw");
+  function show(){var r=rows[+s.value];
+    $("rw-v").textContent=r[0];$("rw-r").textContent=r[1];$("rw-y").textContent=r[2];$("rw-d").textContent=r[3];
+    $("rw-rb").style.width=parseFloat(r[1])/0.05*100+"%";$("rw-yb").style.width=r[2];s.setAttribute("aria-valuetext",r[0]);}
+  s.addEventListener("input",show);show();
+})();
+</script>
+</body></html>
