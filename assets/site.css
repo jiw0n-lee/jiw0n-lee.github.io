@@ -59,3 +59,4 @@ img[src$="profile.jpg"]{width:168px;height:168px;border-radius:50%;object-fit:co
 .lens.tr{border-color:#bcd6c8;overflow:hidden}.lens.tr>div+div{border-color:#d5e8dd}.lens.tr .bar,.lens.tr .dst{background:#f1fbf6}.lens.tr .dst,.lens.tr .mean b{color:#1d4a2e}.lens.tr .bar{padding:6px 4px}
 .tr .bar button{border-radius:50%;background:#1d4a2e;color:#fff}.tr .bar button:hover{background:#2b6b43;color:#fff}
 .tr .oval button{border-color:#bcd6c8}.tr .oval button:hover{border-color:#1d4a2e}.tr .oval button[aria-pressed=true]{background:#1d4a2e;border-color:#1d4a2e}
+.side a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
