@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jiwon Lee</title>
 <meta name="description" content="Jiwon Lee, undergraduate student in Statistics and Artificial Intelligence at Ewha Womans University">
-<link rel="stylesheet" href="assets/site.css?v=4"></head><body>
+<link rel="stylesheet" href="assets/site.css?v=5"></head><body>
 <div class="page"><main>
 <header id="about"><div>
 <h1>Jiwon Lee</h1>
@@ -45,22 +45,20 @@
 <li>Evaluated on 5,352 users. A small recency weight gave the best Recall@10 (0.0432, compared with 0.0379 without recency)</li></ul>
 <p class="go"><a href="https://github.com/jiw0n-lee/arXiv-Graph-RecSys">GitHub</a></p></div>
 <div class="fig"><div class="lens">
-<div><p>Topic <span class="chip">hallucination</span></p><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
+<div><div class="pick3" id="rw-t" role="group" aria-label="Topic"><span>Topic</span><button type="button" aria-pressed="true">hallucination</button><button type="button" aria-pressed="false">attention</button><button type="button" aria-pressed="false">transformer</button></div><p class="how" id="rw-m">Keyword search</p><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
 <div aria-live="polite"><p><b>Recommended papers</b></p><ol id="rw-list"></ol><p class="rec">Recall@10, all users <b id="rw-r">0.0432</b></p></div>
-</div><p class="cap">Reorders 10 papers from one demo search.</p><a href="projects/paperlens.html"><small>See results</small></a></div></div>
+</div><p class="cap">Papers from three demo searches, by score.</p><a href="projects/paperlens.html"><small>See results</small></a></div></div>
 
 <div class="proj"><div><p class="tags"><span>Human-AI Interaction</span><span>LLM</span></p>
 <h3>Hello, World!: Korean Slang Translation in Both Directions</h3>
 <p class="sub">Human-AI interaction course project, team of 3, Sep – Dec 2025. Method and pipeline design.</p>
 <ul><li>Designed a pipeline that explains slang in plain Korean and suggests slang that fits a plain sentence</li>
 <li>Designed a round-trip evaluation of meaning preservation, and delivered a design and screen prototype</li></ul></div>
-<a class="fig" href="projects/hello.html"><svg viewBox="0 0 240 206" role="img" aria-label="Two examples from the prototype. Slang to plain: 완전 럭키비키잖아? becomes 운이 좋았어! Plain to slang: 밥 뭐 먹을래? gives the suggestions 오점뭐?, 점메추 and 행그리."><rect width="240" height="206" fill="#f1fbf6"/>
-<g fill="#fff" stroke="#d3e2da"><rect x="10" y="10" width="220" height="88" rx="7"/><rect x="10" y="108" width="220" height="88" rx="7"/></g>
-<g style="font-size:11px;font-weight:600" fill="#1f4a2e"><text x="20" y="28">Slang to plain Korean</text><text x="20" y="126">Plain Korean to slang</text></g>
-<g fill="#eef1f3"><rect x="20" y="36" width="126" height="23" rx="11"/><rect x="20" y="134" width="104" height="23" rx="11"/></g>
-<g style="font-size:12px"><text x="31" y="52">완전 럭키비키잖아?</text><text x="31" y="150">밥 뭐 먹을래?</text></g>
-<g fill="#1f4a2e"><rect x="126" y="67" width="94" height="23" rx="11"/><rect x="38" y="165" width="62" height="23" rx="11"/><rect x="105" y="165" width="56" height="23" rx="11"/><rect x="166" y="165" width="54" height="23" rx="11"/></g>
-<g text-anchor="middle" style="font-size:12px;fill:#fff"><text x="173" y="83" style="fill:#fff">운이 좋았어!</text><text x="69" y="181" style="fill:#fff">오점뭐?</text><text x="133" y="181" style="fill:#fff">점메추</text><text x="193" y="181" style="fill:#fff">행그리</text></g></svg><small>See method</small></a></div>
+<div class="fig"><div class="lens slang">
+<div class="pick3" id="sl-d" role="group" aria-label="Direction"><button type="button" aria-pressed="true">Slang to plain</button><button type="button" aria-pressed="false">Plain to slang</button></div>
+<div id="sl-a"><p class="in" lang="ko">오늘 내가 본 내용만 시험 나옴! 완전 <mark>럭키비키</mark>잖아?</p><p class="out" lang="ko">오늘 시험에서 내가 본 내용만 나왔다? 운이 좋았어!</p><p class="mean"><b lang="ko">럭키비키</b> Said when things go well unexpectedly</p></div>
+<div id="sl-b" hidden><p class="in" lang="ko">11신데 벌써 배고파. 밥 뭐 먹을래?</p><div class="pick3" id="sl-w" role="group" aria-label="Suggested slang" lang="ko"><button type="button" aria-pressed="true">오점뭐?</button><button type="button" aria-pressed="false">점메추</button><button type="button" aria-pressed="false">행그리</button></div><p class="mean" id="sl-m" aria-live="polite">Short for “What should we eat for lunch today?”</p></div>
+</div><p class="cap">Two examples from the screen prototype.</p><a href="projects/hello.html"><small>See method</small></a></div></div>
 
 <div class="proj"><div><p class="tags"><span>Multimodal</span></p>
 <h3>Training-Free YouTube Thumbnail Selection with CLIP</h3>
@@ -105,19 +103,26 @@
 <nav class="side" aria-label="Sections"><a href="#about">About</a><a href="#interests">Interests</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#honors">Honors</a><a href="#skills">Skills</a></nav>
 </div><script>
 (function(){
-  // Ten papers and scores from one demo search ("hallucination", weight 0.10).
+  // Papers and scores shown in three demo searches (weight 0.10).
   // The system scores papers as final_score * exp(-weight * months), so other weights can be computed.
-  var papers=[["LLMs Know More Than They Show", "2025-05", 0.233], ["Banishing LLM Hallucinations", "2025-09", 0.2083], ["ViBe: Text-to-Video Benchmark", "2025-03", 0.1591], ["Self-Introspective Decoding", "2025-03", 0.1275], ["RITUAL: Image Transformations", "2024-12", 0.1087], ["Reference-free Detection", "2024-11", 0.1], ["DeCoRe: Contrasting Heads", "2024-10", 0.0784], ["Fakes of Varying Shades", "2024-08", 0.0572], ["Real-Time Detection", "2024-06", 0.0528], ["Strong Hallucinations", "2024-08", 0.0526]];
+  var sets={"hallucination": ["Keyword search", [["LLMs Know More...", "2025-05", 0.233], ["Banishing Hallucinations", "2025-09", 0.2083], ["ViBe: Video Benchmark", "2025-03", 0.1591], ["Self-Introspective Decoding", "2025-03", 0.1275], ["RITUAL", "2024-12", 0.1087], ["Reference-free Detection", "2024-11", 0.1], ["DeCoRe: Contrasting Heads", "2024-10", 0.0784], ["Fakes of Varying Shades", "2024-08", 0.0572], ["Real-Time Detection", "2024-06", 0.0528], ["Strong Hallucinations", "2024-08", 0.0526]]], "attention": ["Seed: Attention Is All You Need", [["TransMLA", "2025-06", 0.2142], ["Neural Attention Search", "2025-10", 0.2815], ["TaylorShift", "2025-06", 0.1697], ["Layerwise Shortcuts", "2024-12", 0.104], ["Pay Attention to What Matters", "2024-10", 0.079]]], "transformer": ["Same seed paper + keyword", [["Alexnet to Transformers", "2025-07", 0.1851], ["Selective Attention", "2025-04", 0.1347], ["Smarter, Better, Faster...", "2024-12", 0.1123], ["Low Sensitivity Functions", "2025-02", 0.1112], ["Scaling Laws Theory", "2024-11", 0.096], ["The Llama 3 Herd of Models", "2024-11", 0.0882], ["Second-Order Convergence", "2024-11", 0.0805], ["N-gram Statistics", "2024-11", 0.0802], ["STAT: Shrinking...", "2024-06", 0.0796], ["Density Adaptive Attention", "2024-10", 0.0747]]]}, topic="hallucination";
   var weights=[["0",0,"0.0379"],["0.01",0.01,"0.0432"],["0.05",0.05,"0.0233"],["0.10",0.10,"0.0145"]]; // Recall@10 on 5,352 users
   var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var $=function(id){return document.getElementById(id)}, s=$("rw");
   function age(d){return (2025-+d.slice(0,4))*12+9-+d.slice(5)}
   function show(){var w=weights[+s.value];
     $("rw-v").textContent=w[0];$("rw-r").textContent=w[2];s.setAttribute("aria-valuetext",w[0]);
-    var top=papers.map(function(p){return {t:p[0],d:p[1],s:p[2]*Math.exp((0.10-w[1])*age(p[1]))}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+    var top=sets[topic][1].map(function(p){return {t:p[0],d:p[1],s:p[2]*Math.exp((0.10-w[1])*age(p[1]))}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
     var ol=$("rw-list");ol.textContent="";
     top.forEach(function(p){var li=document.createElement("li"),d=document.createElement("small");li.textContent=p.t;d.textContent=mon[+p.d.slice(5)-1]+" "+p.d.slice(0,4);li.appendChild(d);ol.appendChild(li)});}
   s.addEventListener("input",show);show();
+  function pick(box,fn){var b=[].slice.call(box.querySelectorAll("button"));b.forEach(function(x,i){x.addEventListener("click",function(){b.forEach(function(y){y.setAttribute("aria-pressed",y===x)});fn(x.textContent,i)})})}
+  pick($("rw-t"),function(name){topic=name;$("rw-m").textContent=sets[name][0];show()});
+
+  // Slang examples and meanings from the screen prototype
+  var means=["Short for \u201cWhat should we eat for lunch today?\u201d","Short for \u201clunch menu recommendation\u201d","\u201cHungry\u201d + \u201cangry\u201d. Being angry because you are hungry"];
+  pick($("sl-d"),function(_,i){$("sl-a").hidden=i!==0;$("sl-b").hidden=i!==1});
+  pick($("sl-w"),function(_,i){$("sl-m").textContent=means[i]});
 })();
 </script>
 </body></html>
