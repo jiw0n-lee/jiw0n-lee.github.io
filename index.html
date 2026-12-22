@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jiwon Lee</title>
 <meta name="description" content="Jiwon Lee, undergraduate student in Statistics and Artificial Intelligence at Ewha Womans University">
-<link rel="stylesheet" href="assets/site.css?v=10"></head><body>
+<link rel="stylesheet" href="assets/site.css?v=11"></head><body>
 <div class="page"><main>
 <header id="about"><div>
 <h1>Jiwon Lee</h1>
@@ -45,7 +45,7 @@
 <li>Evaluated on 5,352 users. A small recency weight gave the best Recall@10 (0.0432, compared with 0.0379 without recency)</li></ul>
 <p class="go"><a href="https://github.com/jiw0n-lee/arXiv-Graph-RecSys">GitHub</a></p></div>
 <div class="fig"><div class="lens">
-<div><div class="pick3" id="rw-t" role="group" aria-label="Topic"><button type="button" aria-pressed="true">hallucination</button><button type="button" aria-pressed="false">attention</button><button type="button" aria-pressed="false">transformer</button></div><p class="how" id="rw-m">Keyword search</p><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
+<div><div class="pick3 oval" id="rw-t" role="group" aria-label="Topic"><button type="button" aria-pressed="true">hallucination</button><button type="button" aria-pressed="false">attention</button><button type="button" aria-pressed="false">transformer</button></div><p class="how" id="rw-m">Keyword search</p><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
 <div aria-live="polite"><p><b>Recommended papers</b></p><ol id="rw-list"></ol><p class="rec">Recall@10, all users <b id="rw-r">0.0432</b></p></div>
 </div><p class="cap">Papers from three demo searches, by score.</p><a href="projects/paperlens.html"><small>See results</small></a></div></div>
 
@@ -57,8 +57,10 @@
 <div class="fig"><div class="lens tr">
 <div class="bar"><span id="sl-f">Slang</span><button type="button" id="sl-x" aria-label="Swap translation direction"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7h13M12.500 3.500L16 7l-3.500 3.500M17 13H4M7.500 9.500L4 13l3.500 3.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="sl-t">Plain Korean</span></div>
 <div class="src" id="sl-s" lang="ko"></div>
-<div class="dst" id="sl-o" aria-live="polite"></div>
-</div><p class="cap">Press the arrows to swap. Short examples of both directions.</p><a href="projects/hello.html"><small>See method</small></a></div></div>
+<div class="dst" id="sl-o" lang="ko" aria-live="polite"></div>
+<div class="mean"><b id="sl-k" lang="ko"></b> <span id="sl-m"></span></div>
+<div class="pick3 oval" id="sl-w" role="group" aria-label="Slang word" lang="ko"><button type="button" aria-pressed="true">럭키비키</button><button type="button" aria-pressed="false">점메추</button><button type="button" aria-pressed="false">행그리</button></div>
+</div><p class="cap">Pick a word, or press the arrows to swap. Short examples.</p><a href="projects/hello.html"><small>See method</small></a></div></div>
 
 <div class="proj"><div><p class="tags"><span>Multimodal</span></p>
 <h3>Training-Free YouTube Thumbnail Selection with CLIP</h3>
@@ -132,16 +134,17 @@
     [].forEach.call($("cl-b").children,function(li,k){li.children[1].style.setProperty("--w",p[3][k]+"%");li.children[2].textContent=p[3][k]?p[3][k]+"%":"\u2013";li.className=p[3][k]?"":"off"})}
   pick($("cl-m"),function(_,i){thumb(i)});thumb(0);
 
-  // Translator: one short example for each direction
-  var ways=[
-    {from:"Slang",to:"Plain Korean",src:"완전 럭키비키잖아?",out:[["운이 완전 좋았어!","럭키비키: said when things go well unexpectedly"]]},
-    {from:"Plain Korean",to:"Slang",src:"오늘 점심 뭐 먹지?",out:[["오점뭐?","Short for “오늘 점심 뭐 먹지?”"]]}];
-  var way=0;
-  function translate(){var w=ways[way],o=$("sl-o");
-    $("sl-f").textContent=w.from;$("sl-t").textContent=w.to;$("sl-s").textContent=w.src;o.textContent="";
-    w.out.forEach(function(x){var d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.lang="ko";b.textContent=x[0];s.textContent=x[1];d.appendChild(b);d.appendChild(s);o.appendChild(d)});
-    }
-  $("sl-x").addEventListener("click",function(){way=1-way;translate()});translate();
+  // Translator: short examples, each shown in both directions
+  var pairs=[["완전 럭키비키잖아!","운이 완전 좋았어!","Things went well unexpectedly"],
+    ["오늘 점메추 좀!","오늘 점심 메뉴 추천해 줘!","Short for “lunch menu recommendation”"],
+    ["나 지금 행그리야","나 지금 배고파서 화나","Hungry + angry"]];
+  var word=0,words=["럭키비키","점메추","행그리"],back=false;
+  function put(el,text){var k=words[word],i=text.indexOf(k);el.textContent="";if(i<0){el.textContent=text;return}
+    var u=document.createElement("u");u.textContent=k;el.append(text.slice(0,i),u,text.slice(i+k.length))}
+  function translate(){var p=pairs[word];$("sl-f").textContent=back?"Plain Korean":"Slang";$("sl-t").textContent=back?"Slang":"Plain Korean";
+    put($("sl-s"),p[back?1:0]);put($("sl-o"),p[back?0:1]);$("sl-k").textContent=words[word];$("sl-m").textContent=p[2]}
+  $("sl-x").addEventListener("click",function(){back=!back;translate()});
+  pick($("sl-w"),function(_,i){word=i;translate()});translate();
 })();
 </script>
 </body></html>
