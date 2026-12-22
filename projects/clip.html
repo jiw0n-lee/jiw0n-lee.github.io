@@ -3,13 +3,9 @@
 <title>Training-Free YouTube Thumbnail Selection with CLIP | Jiwon Lee</title><link rel="stylesheet" href="../assets/site.css?v=9"></head><body>
 <main class="detail"><a href="../index.html#projects">Back to projects</a>
 <h1>Training-Free YouTube Thumbnail Selection with CLIP</h1><p class="sub">AI course individual project, Sep – Dec 2025.</p>
-<section><h2>Problem</h2><p>CLIP finds frames that match a video title, but its top frame was sometimes blurred or dark. This project adds image quality to the score and needs no training.</p></section>
-<section><h2>Example</h2><div class="pair">
+<section class="intro"><p>CLIP finds frames that match a video title, but its top frame was sometimes blurred or dark. This project adds image quality to the score and needs no training.</p><div class="pair">
 <figure><img src="../assets/clip-only.jpg" alt="Dark street with Swiss flags"><figcaption><b>CLIP only.</b> Matches the title, but the frame is dark.</figcaption></figure>
-<figure><img src="../assets/clip-hybrid.jpg" alt="Bright mountain valley with houses"><figcaption><b>With image quality.</b> A brighter and sharper view of the scenery.</figcaption></figure></div>
-<p class="note">Top frame from each method for the same video. Frames from <a href="https://www.youtube.com/watch?v=xLTCivIB4kU">The Most Perfect Country on the Planet | Switzerland</a> by Brett Conti, shown to explain the method.</p></section>
-<section><h2>Method</h2><p>Frames are sampled from the video and scored by a weighted sum. The top frame becomes the thumbnail. The weights were set by hand for each type of video.</p>
-<div class="scroll"><table><thead><tr><th>Video</th><th>Title match (CLIP)</th><th>Sharpness</th><th>Brightness</th><th>Face</th></tr></thead><tbody><tr><td>Default</td><td>50%</td><td>25%</td><td>10%</td><td>15%</td></tr><tr><td>Scenery</td><td>50%</td><td>25%</td><td>20%</td><td>5%</td></tr><tr><td>Cooking</td><td>55%</td><td>25%</td><td>15%</td><td>5%</td></tr></tbody></table></div></section>
-<section><h2>Result</h2><p>The method was compared with CLIP only on indoor, scenery, and cooking videos. In one measured run, the mean sharpness score of the top five frames was 0.502 with CLIP only and 0.806 with the combined score.</p>
-<p class="note">Sharpness is part of the ranking score, so this result alone does not show better thumbnails. User preference and click-through rate were not tested.</p></section>
+<figure><img src="../assets/clip-hybrid.jpg" alt="Bright mountain valley with houses"><figcaption><b>With image quality.</b> A brighter and sharper view of the scenery.</figcaption></figure></div><p class="note">Top frame from each method. Frames from <a href="https://www.youtube.com/watch?v=xLTCivIB4kU">The Most Perfect Country on the Planet | Switzerland</a> by Brett Conti, shown to explain the method.</p></section>
+<section><h2>Method</h2><ul><li>Scores each sampled frame by title match (CLIP), sharpness, brightness, and face detection, and picks the top frame</li><li>Title match has the largest weight, 50% or 55%. The weights were set by hand for each type of video</li></ul></section>
+<section><h2>Result</h2><p>In one measured run, the mean sharpness score of the top five frames was 0.502 with CLIP only and 0.806 with the combined score.</p><p class="note">Sharpness is part of the ranking score, so this alone does not show better thumbnails. User preference was not tested.</p></section>
 </main></body></html>
