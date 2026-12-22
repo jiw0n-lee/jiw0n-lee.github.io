@@ -41,4 +41,8 @@ img[src$="profile.jpg"]{width:168px;height:168px;border-radius:50%;object-fit:co
 .lens{background:#f3f6fd;border:1px solid var(--line);border-radius:4px;padding:10px;font-size:13px;color:#333}.lens>div{background:#fff;border:1px solid #d5dcef;border-radius:7px;padding:9px 11px}.lens>div+div{margin-top:8px}
 .lens label,.lens p{display:flex;justify-content:space-between;margin:0;line-height:1.5}.lens b{font-weight:600;font-variant-numeric:tabular-nums}
 .lens input{width:100%;margin:7px 0 2px;accent-color:#2f4fc4;cursor:pointer;display:block}.lens .ticks{font-size:11px;color:var(--mute)}
-.lens i{display:block;height:6px;border-radius:3px;background:#e6eaf3;margin:3px 0 9px;overflow:hidden}.lens u{display:block;height:100%;border-radius:3px;background:#2f4fc4;transition:width .25s}
+.lens label{margin-top:6px}.lens .chip{background:#eef1f3;border-radius:11px;padding:0 10px}
+.lens ol{list-style:none;margin:6px 0 0;padding:0;counter-reset:n;font-size:13px}.lens li{counter-increment:n;position:relative;padding:0 0 7px 27px;margin:0;line-height:1.35}.lens li::before{content:counter(n);position:absolute;left:0;top:2px;width:19px;height:17px;border-radius:4px;background:#2f4fc4;color:#fff;font-size:12px;line-height:17px;text-align:center}
+.lens li small,.fig:hover .lens li small{display:block;margin:0;font-size:12px;color:var(--mute);text-decoration:none}.lens .rec{border-top:1px solid #e3e8f4;padding-top:6px}.cap{margin:5px 0 0;font-size:12.5px;color:var(--mute);line-height:1.4}
+@media(min-width:621px){.lens ol{min-height:174px}}
+@media(max-width:620px){.lens ol{min-height:0}}
