@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jiwon Lee</title>
 <meta name="description" content="Jiwon Lee, undergraduate student in Statistics and Artificial Intelligence at Ewha Womans University">
-<link rel="stylesheet" href="assets/site.css?v=6"></head><body>
+<link rel="stylesheet" href="assets/site.css?v=7"></head><body>
 <div class="page"><main>
 <header id="about"><div>
 <h1>Jiwon Lee</h1>
@@ -63,9 +63,14 @@
 <div class="proj"><div><p class="tags"><span>Multimodal</span></p>
 <h3>Training-Free YouTube Thumbnail Selection with CLIP</h3>
 <p class="sub">AI course individual project, Sep – Dec 2025.</p>
-<ul><li>Designed a score that combines title-frame similarity from CLIP with sharpness, brightness, and face detection</li>
+<ul><li>Selects a thumbnail from video frames, given the video title</li>
+<li>Designed a score that combines CLIP title match with sharpness, brightness, and face detection</li>
 <li>Compared it with a CLIP-only baseline on three videos</li></ul></div>
-<a class="fig" href="projects/clip.html"><span class="ba"><img src="assets/clip-only.jpg" alt="Frame chosen by CLIP only: a dark street with Swiss flags"><i>CLIP only</i><img src="assets/clip-hybrid.jpg" alt="Frame chosen by the combined score: a bright mountain valley"><i>With image quality</i></span><small>See comparison</small></a></div>
+<div class="fig"><div class="lens yt">
+<div class="pick3" id="cl-m" role="group" aria-label="Scoring method"><button type="button" aria-pressed="true">CLIP only</button><button type="button" aria-pressed="false">+ Image quality</button></div>
+<div class="card"><img id="cl-i" src="assets/clip-only.jpg" alt="Selected thumbnail: a dark street with Swiss flags"><p class="ttl">The Most Perfect Country on the Planet | Switzerland</p><p class="why" id="cl-w" aria-live="polite">Matches “Switzerland”, but dark</p></div>
+<div class="card"><p class="wh">What the score uses</p><ul class="wt" id="cl-b"><li><span>Title match</span><i></i><b></b></li><li><span>Sharpness</span><i></i><b></b></li><li><span>Brightness</span><i></i><b></b></li><li><span>Face</span><i></i><b></b></li></ul></div>
+</div><p class="cap">Selected thumbnail for one video. Frames: Brett Conti, YouTube.</p><a href="projects/clip.html"><small>See comparison</small></a></div></div>
 
 <div class="proj noimg"><div><p class="tags"><span>Machine Learning</span><span>Model Comparison</span></p>
 <h3>Income Prediction with Pattern Recognition</h3>
@@ -118,6 +123,14 @@
   s.addEventListener("input",show);show();
   function pick(box,fn){var b=[].slice.call(box.querySelectorAll("button"));b.forEach(function(x,i){x.addEventListener("click",function(){b.forEach(function(y){y.setAttribute("aria-pressed",y===x)});fn(x.textContent,i)})})}
   pick($("rw-t"),function(name){topic=name;$("rw-m").textContent=sets[name][0];show()});
+
+  // Thumbnail: top frame and score weights of each method for the scenery video
+  var picks=[["clip-only.jpg","a dark street with Swiss flags","Matches \u201cSwitzerland\u201d, but dark",[100,0,0,0]],
+    ["clip-hybrid.jpg","a bright mountain valley","Brighter and sharper view",[50,25,20,5]]];
+  new Image().src="assets/clip-hybrid.jpg";
+  function thumb(i){var p=picks[i];$("cl-i").src="assets/"+p[0];$("cl-i").alt="Selected thumbnail: "+p[1];$("cl-w").textContent=p[2];
+    [].forEach.call($("cl-b").children,function(li,k){li.children[1].style.setProperty("--w",p[3][k]+"%");li.children[2].textContent=p[3][k]?p[3][k]+"%":"\u2013";li.className=p[3][k]?"":"off"})}
+  pick($("cl-m"),function(_,i){thumb(i)});thumb(0);
 
   // Translator: the two examples and meanings from the screen prototype
   var ways=[
