@@ -45,9 +45,9 @@
 <li>Evaluated on 5,352 users. A small recency weight gave the best Recall@10 (0.0432, compared with 0.0379 without recency)</li></ul>
 <p class="go"><a href="https://github.com/jiw0n-lee/arXiv-Graph-RecSys">GitHub</a></p></div>
 <div class="fig"><div class="lens">
-<div><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
-<div aria-live="polite"><p>Recall@10 <b id="rw-r">0.0432</b></p><i><u id="rw-rb" style="width:86.4%"></u></i><p>Papers from last year <b id="rw-y">42.5%</b></p><i><u id="rw-yb" style="width:42.5%"></u></i><p>Average paper date <b id="rw-d">Apr 2025</b></p></div>
-</div><a href="projects/paperlens.html"><small>See results</small></a></div></div>
+<div><p>Topic <span class="chip">hallucination</span></p><label for="rw">Recency weight <b id="rw-v">0.01</b></label><input id="rw" type="range" min="0" max="3" step="1" value="1" aria-valuetext="0.01"><p class="ticks" aria-hidden="true"><span>0</span><span>.01</span><span>.05</span><span>.10</span></p></div>
+<div aria-live="polite"><p><b>Recommended papers</b></p><ol id="rw-list"></ol><p class="rec">Recall@10, all users <b id="rw-r">0.0432</b></p></div>
+</div><p class="cap">Reorders 10 papers from one demo search.</p><a href="projects/paperlens.html"><small>See results</small></a></div></div>
 
 <div class="proj"><div><p class="tags"><span>Human-AI Interaction</span><span>LLM</span></p>
 <h3>Hello, World!: Korean Slang Translation in Both Directions</h3>
@@ -105,12 +105,18 @@
 <nav class="side" aria-label="Sections"><a href="#about">About</a><a href="#interests">Interests</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#honors">Honors</a><a href="#skills">Skills</a></nav>
 </div><script>
 (function(){
-  // Measured offline results for each recency weight (5,352 users)
-  var rows=[["0","0.0379","9.2%","Nov 2023"],["0.01","0.0432","42.5%","Apr 2025"],["0.05","0.0233","97.5%","Dec 2025"],["0.10","0.0145","99.95%","Jan 2026"]];
+  // Ten papers and scores from one demo search ("hallucination", weight 0.10).
+  // The system scores papers as final_score * exp(-weight * months), so other weights can be computed.
+  var papers=[["LLMs Know More Than They Show", "2025-05", 0.233], ["Banishing LLM Hallucinations", "2025-09", 0.2083], ["ViBe: Text-to-Video Benchmark", "2025-03", 0.1591], ["Self-Introspective Decoding", "2025-03", 0.1275], ["RITUAL: Image Transformations", "2024-12", 0.1087], ["Reference-free Detection", "2024-11", 0.1], ["DeCoRe: Contrasting Heads", "2024-10", 0.0784], ["Fakes of Varying Shades", "2024-08", 0.0572], ["Real-Time Detection", "2024-06", 0.0528], ["Strong Hallucinations", "2024-08", 0.0526]];
+  var weights=[["0",0,"0.0379"],["0.01",0.01,"0.0432"],["0.05",0.05,"0.0233"],["0.10",0.10,"0.0145"]]; // Recall@10 on 5,352 users
+  var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var $=function(id){return document.getElementById(id)}, s=$("rw");
-  function show(){var r=rows[+s.value];
-    $("rw-v").textContent=r[0];$("rw-r").textContent=r[1];$("rw-y").textContent=r[2];$("rw-d").textContent=r[3];
-    $("rw-rb").style.width=parseFloat(r[1])/0.05*100+"%";$("rw-yb").style.width=r[2];s.setAttribute("aria-valuetext",r[0]);}
+  function age(d){return (2025-+d.slice(0,4))*12+9-+d.slice(5)}
+  function show(){var w=weights[+s.value];
+    $("rw-v").textContent=w[0];$("rw-r").textContent=w[2];s.setAttribute("aria-valuetext",w[0]);
+    var top=papers.map(function(p){return {t:p[0],d:p[1],s:p[2]*Math.exp((0.10-w[1])*age(p[1]))}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+    var ol=$("rw-list");ol.textContent="";
+    top.forEach(function(p){var li=document.createElement("li"),d=document.createElement("small");li.textContent=p.t;d.textContent=mon[+p.d.slice(5)-1]+" "+p.d.slice(0,4);li.appendChild(d);ol.appendChild(li)});}
   s.addEventListener("input",show);show();
 })();
 </script>
