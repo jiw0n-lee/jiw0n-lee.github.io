@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jiwon Lee</title>
 <meta name="description" content="Jiwon Lee, undergraduate student in Statistics and Artificial Intelligence at Ewha Womans University">
-<link rel="stylesheet" href="assets/site.css?v=13"></head><body>
+<link rel="stylesheet" href="assets/site.css?v=14"></head><body>
 <div class="page"><main>
 <header id="about"><div>
 <h1>Jiwon Lee</h1>
@@ -152,5 +152,16 @@
   $("sl-x").addEventListener("click",function(){back=!back;word=0;translate()});
   pick($("sl-w"),function(_,i){word=i;translate()});translate();
 })();
+// Side menu: mark the section being read
+(()=>{const links=[...document.querySelectorAll('.side a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+let hold=null;
+// The reading line sits at 30% of the window. It starts at the top and ends at the bottom, so short first and last sections get a turn
+const mark=()=>{const h=innerHeight,left=document.documentElement.scrollHeight-h-scrollY,line=h*(.3*Math.min(1,scrollY/(h*.15))+.7*Math.max(0,1-left/(h*.7)));
+let n=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=line)n=i});
+if(hold!==null)n=hold;
+links.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+links.forEach((a,i)=>a.addEventListener('click',()=>{hold=i;mark()}));
+['wheel','touchmove','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{hold=null},{passive:true}));
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
 </script>
 </body></html>
