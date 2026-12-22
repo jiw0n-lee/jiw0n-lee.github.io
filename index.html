@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jiwon Lee</title>
 <meta name="description" content="Jiwon Lee, undergraduate student in Statistics and Artificial Intelligence at Ewha Womans University">
-<link rel="stylesheet" href="assets/site.css?v=5"></head><body>
+<link rel="stylesheet" href="assets/site.css?v=6"></head><body>
 <div class="page"><main>
 <header id="about"><div>
 <h1>Jiwon Lee</h1>
@@ -54,11 +54,11 @@
 <p class="sub">Human-AI interaction course project, team of 3, Sep – Dec 2025. Method and pipeline design.</p>
 <ul><li>Designed a pipeline that explains slang in plain Korean and suggests slang that fits a plain sentence</li>
 <li>Designed a round-trip evaluation of meaning preservation, and delivered a design and screen prototype</li></ul></div>
-<div class="fig"><div class="lens slang">
-<div class="pick3" id="sl-d" role="group" aria-label="Direction"><button type="button" aria-pressed="true">Slang to plain</button><button type="button" aria-pressed="false">Plain to slang</button></div>
-<div id="sl-a"><p class="in" lang="ko">오늘 내가 본 내용만 시험 나옴! 완전 <mark>럭키비키</mark>잖아?</p><p class="out" lang="ko">오늘 시험에서 내가 본 내용만 나왔다? 운이 좋았어!</p><p class="mean"><b lang="ko">럭키비키</b> Said when things go well unexpectedly</p></div>
-<div id="sl-b" hidden><p class="in" lang="ko">11신데 벌써 배고파. 밥 뭐 먹을래?</p><div class="pick3" id="sl-w" role="group" aria-label="Suggested slang" lang="ko"><button type="button" aria-pressed="true">오점뭐?</button><button type="button" aria-pressed="false">점메추</button><button type="button" aria-pressed="false">행그리</button></div><p class="mean" id="sl-m" aria-live="polite">Short for “What should we eat for lunch today?”</p></div>
-</div><p class="cap">Two examples from the screen prototype.</p><a href="projects/hello.html"><small>See method</small></a></div></div>
+<div class="fig"><div class="lens tr">
+<div class="bar"><span id="sl-f">Slang</span><button type="button" id="sl-x" aria-label="Swap translation direction"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7h13M12.500 3.500L16 7l-3.500 3.500M17 13H4M7.500 9.500L4 13l3.500 3.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="sl-t">Plain Korean</span></div>
+<div class="src" id="sl-s" lang="ko"></div>
+<div class="dst" id="sl-o" aria-live="polite"></div>
+</div><p class="cap">Press the arrows to swap. Examples from the screen prototype.</p><a href="projects/hello.html"><small>See method</small></a></div></div>
 
 <div class="proj"><div><p class="tags"><span>Multimodal</span></p>
 <h3>Training-Free YouTube Thumbnail Selection with CLIP</h3>
@@ -119,10 +119,16 @@
   function pick(box,fn){var b=[].slice.call(box.querySelectorAll("button"));b.forEach(function(x,i){x.addEventListener("click",function(){b.forEach(function(y){y.setAttribute("aria-pressed",y===x)});fn(x.textContent,i)})})}
   pick($("rw-t"),function(name){topic=name;$("rw-m").textContent=sets[name][0];show()});
 
-  // Slang examples and meanings from the screen prototype
-  var means=["Short for \u201cWhat should we eat for lunch today?\u201d","Short for \u201clunch menu recommendation\u201d","\u201cHungry\u201d + \u201cangry\u201d. Being angry because you are hungry"];
-  pick($("sl-d"),function(_,i){$("sl-a").hidden=i!==0;$("sl-b").hidden=i!==1});
-  pick($("sl-w"),function(_,i){$("sl-m").textContent=means[i]});
+  // Translator: the two examples and meanings from the screen prototype
+  var ways=[
+    {from:"Slang",to:"Plain Korean",src:"오늘 내가 본 내용만 시험 나옴! 완전 럭키비키잖아?",out:[["오늘 시험에서 내가 본 내용만 나왔다? 운이 좋았어!","럭키비키: said when things go well unexpectedly"]]},
+    {from:"Plain Korean",to:"Slang",src:"11신데 벌써 배고파. 밥 뭐 먹을래?",out:[["오점뭐?","“What should we eat for lunch today?”"],["점메추","“Lunch menu recommendation”"],["행그리","Hungry + angry"]]}];
+  var way=0;
+  function translate(){var w=ways[way],o=$("sl-o");
+    $("sl-f").textContent=w.from;$("sl-t").textContent=w.to;$("sl-s").textContent=w.src;o.textContent="";
+    w.out.forEach(function(x){var d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.lang="ko";b.textContent=x[0];s.textContent=x[1];d.appendChild(b);d.appendChild(s);o.appendChild(d)});
+    o.classList.remove("in");void o.offsetWidth;o.classList.add("in");}
+  $("sl-x").addEventListener("click",function(){way=1-way;this.classList.toggle("flip",way===1);translate()});translate();
 })();
 </script>
 </body></html>
