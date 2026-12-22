@@ -44,5 +44,9 @@ img[src$="profile.jpg"]{width:168px;height:168px;border-radius:50%;object-fit:co
 .lens label{margin-top:6px}.lens .chip{background:#eef1f3;border-radius:11px;padding:0 10px}
 .lens ol{list-style:none;margin:6px 0 0;padding:0;counter-reset:n;font-size:13px}.lens li{counter-increment:n;position:relative;padding:0 0 7px 27px;margin:0;line-height:1.35}.lens li::before{content:counter(n);position:absolute;left:0;top:2px;width:19px;height:17px;border-radius:4px;background:#2f4fc4;color:#fff;font-size:12px;line-height:17px;text-align:center}
 .lens li small,.fig:hover .lens li small{display:block;margin:0;font-size:12px;color:var(--mute);text-decoration:none}.lens .rec{border-top:1px solid #e3e8f4;padding-top:6px}.cap{margin:5px 0 0;font-size:12.5px;color:var(--mute);line-height:1.4}
-@media(min-width:621px){.lens ol{min-height:174px}}
-@media(max-width:620px){.lens ol{min-height:0}}
+.pick3{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0}.pick3 button{font:inherit;font-size:12px;line-height:1.3;border:1px solid #d5dcef;background:#fff;color:#333;border-radius:12px;padding:3px 7px;cursor:pointer}.pick3 button:hover{border-color:#2f4fc4}.pick3 button[aria-pressed=true]{background:#2f4fc4;border-color:#2f4fc4;color:#fff}
+.lens p.how{font-size:12px;color:var(--mute);margin-top:5px}
+.slang{background:#f1fbf6}.lens.slang>div{border-color:#cfe5d9}.slang .pick3 button{border-color:#cfe5d9}.slang .pick3 button:hover{border-color:#1d4a2e}.slang .pick3 button[aria-pressed=true]{background:#1d4a2e;border-color:#1d4a2e}.slang>div.pick3{padding:0;border:0;background:none;margin:0}.slang>div.pick3 button{flex:1;border-radius:7px;padding:5px 4px}
+.slang [hidden]{display:none}.lens.slang p{display:block;line-height:1.5}.lens.slang .in{background:#eef1f3;border-radius:10px;padding:7px 10px}.lens.slang .out{background:#1d4a2e;color:#fff;border-radius:10px;padding:7px 10px;margin:7px 0 0 14px}.slang mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.lens.slang .mean{margin-top:9px;font-size:12.5px;color:#444}.slang #sl-w{margin-top:9px}.slang #sl-w button{font-size:13px;padding:3px 10px}
+@media(min-width:621px){#sl-a,#sl-b{min-height:178px}}
+.pick3 span{align-self:center;margin-right:3px}#rw-t{margin-top:0}
