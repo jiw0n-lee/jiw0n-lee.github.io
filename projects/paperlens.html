@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperLens: Personalized Paper Recommendation | Jiwon Lee</title><link rel="stylesheet" href="../assets/site.css"></head><body>
+<main class="detail"><a href="../index.html#projects">Back to projects</a>
+<h1>PaperLens: Personalized Paper Recommendation</h1><p class="sub">Recommender systems course project, team of 3, Mar – Jun 2026. Candidate retrieval and evaluation. <a href="https://github.com/jiw0n-lee/arXiv-Graph-RecSys">GitHub</a></p>
+<section><h2>Overview</h2><p>PaperLens recommends arXiv papers from a research query and a user's past preferences. It uses SPECTER embeddings of 53,970 papers and like and dislike records from Scholar Inbox.</p>
+<p>FAISS retrieves candidates, a two-tower model ranks them for the user, a recency weight adjusts the order, and an LLM re-ranks the top papers and explains them.</p></section>
+<section><h2>Recency Weight</h2><div class="scroll"><table><thead><tr><th>Weight</th><th>Recall@10</th><th>NDCG@10</th><th>HitRate@10</th><th>Papers from last year</th></tr></thead><tbody><tr><td>0 (none)</td><td>0.0379</td><td>0.0223</td><td>0.0648</td><td>9.2%</td></tr><tr class=pick><td>0.01</td><td>0.0432</td><td>0.0257</td><td>0.0809</td><td>42.5%</td></tr><tr><td>0.05 (default)</td><td>0.0233</td><td>0.0141</td><td>0.0491</td><td>97.5%</td></tr><tr><td>0.10</td><td>0.0145</td><td>0.0096</td><td>0.0349</td><td>99.95%</td></tr></tbody></table></div>
+<p class="note">5,352 users, with each user's records split by time.</p></section>
+<section><h2>Personalization</h2><p>Adding the two-tower model lowered the overlap between users' recommendations for the same query from 1.0 to 0.70 – 0.76. Recall@10 was 0.0379, below 0.0400 for semantic search alone. Personalization made the lists differ by user but did not improve accuracy.</p></section>
+</main></body></html>
