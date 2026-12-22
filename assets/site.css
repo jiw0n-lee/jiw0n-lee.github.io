@@ -38,3 +38,7 @@ img[src$="profile.jpg"]{width:168px;height:168px;border-radius:50%;object-fit:co
 .detail figure+p{margin-top:16px}
 .txt th,.txt td{text-align:left!important;white-space:normal;vertical-align:top}.txt td:first-child{width:42%}
 .noimg{display:block}.go i{font-style:normal;color:#aaa;margin:0 9px}
+.lens{background:#f3f6fd;border:1px solid var(--line);border-radius:4px;padding:10px;font-size:13px;color:#333}.lens>div{background:#fff;border:1px solid #d5dcef;border-radius:7px;padding:9px 11px}.lens>div+div{margin-top:8px}
+.lens label,.lens p{display:flex;justify-content:space-between;margin:0;line-height:1.5}.lens b{font-weight:600;font-variant-numeric:tabular-nums}
+.lens input{width:100%;margin:7px 0 2px;accent-color:#2f4fc4;cursor:pointer;display:block}.lens .ticks{font-size:11px;color:var(--mute)}
+.lens i{display:block;height:6px;border-radius:3px;background:#e6eaf3;margin:3px 0 9px;overflow:hidden}.lens u{display:block;height:100%;border-radius:3px;background:#2f4fc4;transition:width .25s}
