@@ -21,7 +21,6 @@ footer{margin-top:52px;color:var(--mute);font-size:14px}
 @media(max-width:900px){.page{grid-template-columns:minmax(0,820px);padding-top:32px}.side{display:none}}
 @media(max-width:620px){.page{padding:28px 20px 56px}header{flex-direction:column-reverse;align-items:flex-start;gap:18px}.photo{width:130px;height:130px}.proj{grid-template-columns:1fr;gap:12px}.proj>img,.proj>svg{max-width:320px}.row{display:block}.row span{display:block}}
 .fig{position:relative;display:block;color:inherit}.fig>img,.fig>svg{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
-.fig:hover,.fig:focus-visible{text-decoration:none}.fig:hover>img,.fig:hover>svg,.fig:focus-visible>img,.fig:focus-visible>svg{border-color:var(--link)}
 .fig small{display:block;margin-top:5px;font-size:14px;color:var(--link)}.fig:hover small{text-decoration:underline}
 .play{position:absolute;left:50%;top:calc(50% - 13px);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(20,30,38,.78)}.play::after{content:"";position:absolute;left:18px;top:13px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .go a+a{margin-left:14px}
